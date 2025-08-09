@@ -1,0 +1,49 @@
+import React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { logout } from "../app/features/userSlice";
+
+function Navbar() {
+  const dispatch = useDispatch();
+  const { user } = useSelector((state) => state.user);
+
+  const handleLogout = () => {
+    dispatch(logout());
+  };
+
+  return (
+    <nav className="p-4 bg-gray-700 flex justify-between items-center">
+      <div className="text-lg font-semibold">
+        <a href="/">
+          <img
+            className="w-48"
+            src="/images/Unsplash_wordmark_logo.svg.png"
+            alt="Logo"
+          />
+        </a>
+      </div>
+
+      {user && (
+        <div className="flex items-center gap-4">
+         
+          <img
+            src={user.photoURL}
+            alt={user.displayName}
+            className="w-10 h-10 rounded-full"
+          />
+          <div>
+            <p className="font-bold">{user.displayName}</p>
+            <p className="text-sm">{user.email}</p>
+          </div>
+          <button
+            onClick={handleLogout}
+            className="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600"
+          >
+            Logout
+          </button>
+        </div>
+      )}
+    </nav>
+  );
+}
+
+export default Navbar;
